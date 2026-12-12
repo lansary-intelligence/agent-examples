@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lansary": {
+      "url": "https://mcp.lansary.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:LANSARY_API_KEY}" }
+    }
+  }
+}

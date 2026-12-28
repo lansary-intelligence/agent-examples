@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Supplier check with the Lansary API: find a UK company, see what is held (free), then run a
-Supplier Status Check (1 credit, US$0.025). Standard library only.
+Supplier Status Check (1 credit, US$0.002). Standard library only.
 
     export LANSARY_API_KEY=lsk_live_...        # or pass --email to create a free key (100 credits a month)
     python3 supplier_check.py "Siemens Mobility"
-    python3 supplier_check.py 00016033 --dossier   # also buy the full dossier (20 credits, US$0.50)
+    python3 supplier_check.py 00016033 --dossier   # also buy the full dossier (10 credits, US$0.02)
 """
 import argparse, json, os, sys, urllib.error, urllib.parse, urllib.request
 
@@ -31,7 +31,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("company", help="Company name or UK company number")
     ap.add_argument("--email", help="Create a free API key for this email if LANSARY_API_KEY is not set")
-    ap.add_argument("--dossier", action="store_true", help="Also buy the full company dossier (20 credits)")
+    ap.add_argument("--dossier", action="store_true", help="Also buy the full company dossier (10 credits)")
     args = ap.parse_args()
 
     key = os.environ.get("LANSARY_API_KEY", "")
@@ -41,7 +41,7 @@ def main():
             sys.exit("Could not create a key: " + str(body.get("error")))
         key = body["api_key"]
         print("Created API key (store it now, it is shown once):", key)
-        print("Balance:", body["balance_credits"], "credits. Top up by card from US$1:", body["top_up"]["url"])
+        print("Balance:", body["balance_credits"], "credits. Top up by card from US$5:", body["top_up"]["url"])
     if not key:
         sys.exit("Set LANSARY_API_KEY, or pass --email you@company.com to create a free key.")
 
@@ -70,7 +70,7 @@ def main():
     charge = check.get("credit_charge") or {}
     print(f"\nCharged {charge.get('credits_charged')} credit(s); balance {charge.get('balance_after')} credits.")
 
-    # 4. Optional, 20 credits: the full source-linked dossier.
+    # 4. Optional, 10 credits: the full source-linked dossier.
     if args.dossier:
         status, dossier = call("GET", f"/company/ref/{co['reference_token']}/dossier", key)
         if status != 200:

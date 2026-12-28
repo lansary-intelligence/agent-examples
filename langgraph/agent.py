@@ -7,7 +7,7 @@
 
 Search and the company brief are free with no key. With LANSARY_API_KEY set, paid tools are paid from it
 automatically; without it, a paid tool explains how to get a free key (lansary_get_api_key).
-Tested 12 Dec 2026: the client loads all 41 Lansary tools, with and without a key.
+Tested 12 Dec 2026: the client loads every Lansary tool, with and without a key.
 """
 import asyncio, os, sys
 
